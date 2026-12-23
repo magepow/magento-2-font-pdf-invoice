@@ -5,7 +5,7 @@
  */
 namespace Magepow\CustomPdfFont\Model\Order\Pdf;
 
-class Shipment extends \Magento\Sales\Model\Order\Pdf\AbstractPdf
+class Shipment extends \Magento\Sales\Model\Order\Pdf\Shipment
 {	
 
 
