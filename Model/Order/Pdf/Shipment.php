@@ -20,7 +20,7 @@ class Shipment extends \Magento\Sales\Model\Order\Pdf\Shipment
         );
         if ($languageType) {
             $font = \Zend_Pdf_Font::fontWithPath(
-                $this->_rootDirectory->getAbsolutePath($languageType)
+                $this->getData('font_path_resolver')->resolve($languageType)
             );
         }else{
             $font = \Zend_Pdf_Font::fontWithPath(
