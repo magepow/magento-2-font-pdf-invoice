@@ -5,6 +5,8 @@
  */
 namespace Magepow\CustomPdfFont\Model\Order\Pdf;
 
+use Magento\Store\Model\ScopeInterface;
+
 class Shipment extends \Magento\Sales\Model\Order\Pdf\Shipment
 {	
 
@@ -13,6 +15,14 @@ class Shipment extends \Magento\Sales\Model\Order\Pdf\Shipment
 
    	protected function _setFontRegular($object, $size = 7, $store = null)
     {   
+        if (!$this->_scopeConfig->isSetFlag(
+            'magepow_pdfinvoicefrontend/general/enabled',
+            ScopeInterface::SCOPE_STORE,
+            $store
+        )) {
+            return parent::_setFontRegular($object, $size);
+        }
+
         $languageType = $this->_scopeConfig->getValue(
             'magepow_pdfinvoicefrontend/general/type',
             \Magento\Store\Model\ScopeInterface::SCOPE_STORE,
